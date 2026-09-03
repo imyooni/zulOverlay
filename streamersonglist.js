@@ -44,7 +44,7 @@ async function updateQueue() {
   try {
     const [queueResponse, requestsResponse] = await Promise.all([
       fetch("https://zuljababot.onrender.com/api/songlist-queue"),
-      fetch("https://zuljababot.onrender.com/api/songlist-requests-active")
+      fetch("https://zuljababot.onrender.com/api/songlist-queue-status")
     ]);
 
     const queueData = await queueResponse.json();
@@ -69,24 +69,6 @@ async function updateQueue() {
     console.error("Failed to fetch queue or status:", err);
   }
 }
-
-async function getRequestsActive() {
-  try {
-    const response = await fetch(
-      "https://zuljababot.onrender.com/api/songlist-requests-active"
-    );
-    const data = await response.json();
-    if (!response.ok) {
-      console.error("requestsActive HTTP error:", response.status, data);
-      return null;
-    }
-    return data.requestsActive;
-  } catch (err) {
-    console.error("Failed to fetch requestsActive:", err);
-    return null;
-  }
-}
-
 
 function checkStatus(status) {
   const statusContainer = document.querySelector('.status-text');
@@ -339,9 +321,6 @@ let requestedBy = name;
 
   /*
    * IMAGE
-   *
-   * Recognized notes get their special image.
-   * Unknown notes behave exactly like null/empty.
    */
 
   if (
@@ -389,7 +368,7 @@ let requestedBy = name;
   currentSongType = newSongType;
 
   /*
-   * SONG TYPE DESCRIPTION
+   * SONG TYPE
    */
 
   if (songType.innerHTML !== desc) {
