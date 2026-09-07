@@ -200,22 +200,21 @@ let requestedBy = name;
   }
 
   if (current.songId === null) {
-    const nonlistSong = current.nonlistSong;
-
     if (songNote === 'brb') {
       if (!brb) {
         zImage.style.backgroundImage = `url(images/brb.gif)`;
         songID = [config.brbDesc[0], config.brbDesc[1]];
         brb = true;
         newSongType = 'brb';
-
+  
         userName.style.visibility = 'hidden';
         userNameColor.style.visibility = 'hidden';
       }
     } else {
-      songID = nonlistSong?.includes('/')
-        ? nonlistSong.split(/\s*\/\s*/, 2)
-        : [nonlistSong || '', '---'];
+      songID = [
+        current.nonlistTitle || '',
+        current.nonlistArtist || '---'
+      ];
     }
   } else {
     songID = [current.song.title, current.song.artist];
