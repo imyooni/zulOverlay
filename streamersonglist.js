@@ -43,8 +43,8 @@ function animateStatus() {
 async function updateQueue() {
   try {
     const [queueResponse, requestsResponse] = await Promise.all([
-      fetch("https://zuljababot.onrender.com/api/songlist-queue"),
-      fetch("https://zuljababot.onrender.com/api/songlist-queue-status")
+      fetch("https://zuljanim.onrender.com/api/songlist-queue"),
+      fetch("https://zuljanim.onrender.com/api/songlist-queue-status")
     ]);
 
     const queueData = await queueResponse.json();
