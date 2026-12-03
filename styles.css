@@ -1,8 +1,8 @@
 @import url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@master/nanumsquare.css');
 
 body {
-    background: none;
-    margin: 0;
+  background: none;
+  margin: 0;
 }
 
 .zulImage {
@@ -20,6 +20,32 @@ body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
+}
+
+.xmasImageSub {
+  position: absolute;
+  bottom: 170px;
+  left: 870px;
+  width: 790px;
+  height: 45px;
+  background-image: url(images/xmas_lights.gif);
+  background-repeat: repeat-x;
+  background-size: 395px 45px;
+  z-index: 5;
+  display: none;
+}
+
+.xmasImageSong {
+  position: relative;
+  bottom: 60px;
+  left: 61px;
+  width: 605px;
+  height: 45px;
+  background-image: url(images/xmas_lights.gif);
+  background-repeat: repeat-x;
+  background-size: 395px 45px;
+  z-index: 5;
+  display: none;
 }
 
 .songType {
@@ -42,7 +68,9 @@ body {
 
 
 @keyframes blinkGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     text-shadow:
       0 0 5px var(--glow1, #00FA9A),
@@ -50,6 +78,7 @@ body {
       0 0 20px var(--glow3, #32FFB8),
       0 0 30px var(--glow4, #50FFCD);
   }
+
   50% {
     opacity: 0.3;
     text-shadow:
@@ -112,9 +141,9 @@ body {
   z-index: -100;
 }
 
-.songTitle { 
+.songTitle {
   position: absolute;
-  color: #ADD8E6; 
+  color: #ADD8E6;
   width: 590px;
   height: 58px;
   top: 13.5%;
@@ -122,20 +151,20 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden; 
+  overflow: hidden;
   font-size: 22px;
   font-family: 'NanumSquare', sans-serif;
   text-align: center;
   font-weight: 700;
   text-shadow:
-  0 0 2px #000,   
-  0 0 6px #87CEFA,
-  0 0 12px #ADD8E6;
+    0 0 2px #000,
+    0 0 6px #87CEFA,
+    0 0 12px #ADD8E6;
 }
 
-.songArtist { 
+.songArtist {
   position: absolute;
-  color: #ADD8E6; 
+  color: #ADD8E6;
   width: 590px;
   height: 58px;
   top: 59%;
@@ -143,15 +172,15 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden; 
+  overflow: hidden;
   font-size: 22px;
   font-family: 'NanumSquare', sans-serif;
   text-align: center;
   font-weight: 700;
   text-shadow:
-  0 0 2px #000,   
-  0 0 6px #87CEFA,
-  0 0 12px #ADD8E6;
+    0 0 2px #000,
+    0 0 6px #87CEFA,
+    0 0 12px #ADD8E6;
 }
 
 .subtitles {
