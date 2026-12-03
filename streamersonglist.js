@@ -8,6 +8,7 @@ let zName = null;
 let statusSpeed = config.statusSpeed;
 let liveLearns = config.livelearns;
 const newDays = 15;
+const Month = Number( new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date()));
 
 const style = document.createElement('style');
 style.textContent = `
@@ -19,6 +20,8 @@ style.textContent = `
   }
 `;
 
+
+
 document.head.appendChild(style);
 document.addEventListener('DOMContentLoaded', () => {
   updateQueue();
@@ -26,9 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
  // setInterval(cycleInfoText, 5000);
   animateStatus();
 window.addEventListener('resize', animateStatus);
-    const Month = Number(
-        new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())
-    );
+
     if (Month === 12 || Month === 1) {
         document.querySelector('.xmasImageSub').style.display = 'block';
         document.querySelector('.xmasImageSong').style.display = 'block';
@@ -152,19 +153,24 @@ function updateQueueSuccess(data, requestStatus) {
       songTitle.innerHTML = config.songRequest[0];
       songArtist.innerHTML = config.songRequest[1];
 
-      songTitle.style.color = 'white';
-      songTitle.style.textShadow =
-        `0 0 2px #000,` +
-        `0 0 6px #FFFACD,` +
-        `0 0 12px #FFD700,` +
-        `0 0 16px #FFFFE0`;
-
-      songArtist.style.color = 'white';
-      songArtist.style.textShadow =
-        `0 0 2px #000,` +
-        `0 0 6px #FFFACD,` +
-        `0 0 12px #FFD700,` +
-        `0 0 16px #FFFFE0`;
+        if (Month === 12 || Month === 1) {
+         songTitle.style.color = '#228B22';
+         songTitle.style.textShadow =
+           '0 0 2px #000, 0 0 6px #006400, 0 0 12px #228B22';
+       
+         songArtist.style.color = '#DC143C';
+         songArtist.style.textShadow =
+           '0 0 2px #000, 0 0 6px #8B0000, 0 0 12px #DC143C';
+       } else {
+         songTitle.style.color = 'white';
+         songArtist.style.color = 'white';
+       
+         const defaultShadow =
+           '0 0 2px #000, 0 0 6px #FFFACD, 0 0 12px #FFD700, 0 0 16px #FFFFE0';
+       
+         songTitle.style.textShadow = defaultShadow;
+         songArtist.style.textShadow = defaultShadow;
+       }
     }
 
     return;
