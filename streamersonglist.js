@@ -1,4 +1,4 @@
-const apiUrl = "https://api.streamersonglist.com/v1/";
+
 const streamerId = 26422; // y= 33022 , z = 26422
 let requestStatus = null;
 let currentSong = []
@@ -26,6 +26,13 @@ document.addEventListener('DOMContentLoaded', () => {
  // setInterval(cycleInfoText, 5000);
   animateStatus();
 window.addEventListener('resize', animateStatus);
+    const Month = Number(
+        new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())
+    );
+    if (Month === 12 || Month === 1) {
+        document.querySelector('.xmasImageSub').style.display = 'block';
+        document.querySelector('.xmasImageSong').style.display = 'block';
+    }
 });
 
 function animateStatus() {
