@@ -45,18 +45,16 @@ function changeOverlayImages() {
     default: {
       subtitles: { image: 'images/subtitles.png' },
       userName: { image: 'images/username.png' },
+      userNameColor: { image: 'images/username_mask.png' },
       zulImage: { image: 'images/normal.gif' }
     },
     xmas: {
       subtitles: { image: 'images/xmas/subtitles.png' },
-      userName: {
-        image: 'images/xmas/username.png',
-        width: '523px',
-        height: '84px'
-      },
-
+      userName: { image: 'images/xmas/username.png' },
+      userNameColor: { image: 'images/xmas/username_mask.png' },
       zulImage: { image: 'images/xmas/normal.gif' }
     },
+
     halloween: {
       subtitles: { image: 'images/halloween/subtitles.png' },
       zulImage: { image: 'images/halloween/normal.gif' }
@@ -65,7 +63,12 @@ function changeOverlayImages() {
 
   for (const [selector, settings] of Object.entries(images[theme])) {
     const element = document.querySelector(`.${selector}`);
-    element.style.backgroundImage = `url('${settings.image}')`;
+    if (selector === 'userNameColor') {
+      element.style.maskImage = `url('${settings.image}')`;
+      element.style.webkitMaskImage = `url('${settings.image}')`;
+    } else {
+      element.style.backgroundImage = `url('${settings.image}')`;
+    }
     if (settings.width) element.style.width = settings.width;
     if (settings.height) element.style.height = settings.height;
   }
