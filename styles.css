@@ -2,6 +2,7 @@
 
 body {
   background: none;
+  background: #161616;
   margin: 0;
 }
 
@@ -180,8 +181,8 @@ body {
 .userName {
   visibility: hidden;
   position: absolute;
-  width: 502px;
-  height: 53px;
+  width: 523px;
+  height: 84px;
   right: 31px;
   bottom: 143px;
   display: flex;
@@ -215,6 +216,7 @@ body {
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-position: center;
 }
+
 
 .userNameText {
   position: relative;
