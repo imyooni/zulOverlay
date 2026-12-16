@@ -112,7 +112,7 @@ function connectOverlay() {
   };
 }
 
-connectOverlay();
+//connectOverlay();
 
 
 const TREE_WIDTH = 239 + 30;
@@ -177,42 +177,42 @@ function detectTreePositions() {
 }
 
 function randomizeChatterPositions() {
-    const container = document.querySelector('.chatters');
-    if (!container || !validChatterPositions.length) return;
+  const container = document.querySelector('.chatters');
+  if (!container || !validChatterPositions.length) return;
 
-    const items = [...container.querySelectorAll('.chatter')];
-    const positions = [...validChatterPositions];
+  const items = [...container.querySelectorAll('.chatter')];
+  const positions = [...validChatterPositions];
 
-    for (let i = positions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [positions[i], positions[j]] = [positions[j], positions[i]];
-    }
+  for (let i = positions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [positions[i], positions[j]] = [positions[j], positions[i]];
+  }
 
-    const selected = [];
+  const selected = [];
 
-    for (const pos of positions) {
-        const overlaps = selected.some(p => {
-            return (
-                Math.abs(pos.x - p.x) < CHATTER_WIDTH + CHATTER_GAP &&
-                Math.abs(pos.y - p.y) < CHATTER_HEIGHT + CHATTER_GAP
-            );
-        });
-
-        if (!overlaps) selected.push(pos);
-
-        if (selected.length >= items.length) break;
-    }
-
-    items.forEach((item, index) => {
-        if (!selected[index]) {
-            item.style.display = 'none';
-            return;
-        }
-        const CHATTER_OFFSET_X = -30;
-        item.style.display = 'flex';
-        item.style.left = `${selected[index].x + CHATTER_OFFSET_X}px`;
-        item.style.top = `${selected[index].y}px`;
+  for (const pos of positions) {
+    const overlaps = selected.some(p => {
+      return (
+        Math.abs(pos.x - p.x) < CHATTER_WIDTH + CHATTER_GAP &&
+        Math.abs(pos.y - p.y) < CHATTER_HEIGHT + CHATTER_GAP
+      );
     });
+
+    if (!overlaps) selected.push(pos);
+
+    if (selected.length >= items.length) break;
+  }
+
+  items.forEach((item, index) => {
+    if (!selected[index]) {
+      item.style.display = 'none';
+      return;
+    }
+    const CHATTER_OFFSET_X = -30;
+    item.style.display = 'flex';
+    item.style.left = `${selected[index].x + CHATTER_OFFSET_X}px`;
+    item.style.top = `${selected[index].y}px`;
+  });
 }
 
 detectTreePositions();
@@ -235,7 +235,6 @@ const XMAS_COLORS = [
   '#ff4d4d',
   '#00d68f',
   '#ffd700',
-  '#ffffff',
   '#ff8c42',
   '#ff69b4',
   '#4dd2ff'
