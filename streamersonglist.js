@@ -112,7 +112,7 @@ function connectOverlay() {
   };
 }
 
-//connectOverlay();
+connectOverlay();
 
 
 const TREE_WIDTH = 239 + 30;
